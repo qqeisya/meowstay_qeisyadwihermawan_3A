@@ -1,0 +1,64 @@
+/* ===== MeowStay - gaya tambahan untuk tampilan pengunjung (di atas Bootstrap 5.3) ===== */
+:root {
+  --violet: #7C3AED;
+  --violet-gelap: #2E1065;
+  --violet-sedang: #5B21B6;
+  --violet-muda: #DDD6FE;
+  --latar: #F5F3FF;
+  --teks: #1E1033;
+
+  /* Timpa warna utama Bootstrap dengan palet violet */
+  --bs-primary: #7C3AED;
+  --bs-primary-rgb: 124, 58, 237;
+  --bs-link-color: #5B21B6;
+  --bs-link-hover-color: #2E1065;
+  --bs-body-color: #1E1033;
+  --bs-body-bg: #F5F3FF;
+  --bs-border-color: #DDD6FE;
+  --bs-body-font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+body { background: var(--latar); color: var(--teks); }
+
+h1, h2, h3, .judul-serif { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; color: var(--violet-gelap); }
+
+/* Tombol */
+.btn-primary { --bs-btn-bg: #7C3AED; --bs-btn-border-color: #7C3AED; --bs-btn-hover-bg: #6D28D9; --bs-btn-hover-border-color: #6D28D9; --bs-btn-active-bg: #5B21B6; --bs-btn-active-border-color: #5B21B6; --bs-btn-disabled-bg: #7C3AED; --bs-btn-disabled-border-color: #7C3AED; border-radius: .6rem; font-weight: 600; }
+.btn-outline-primary { --bs-btn-color: #5B21B6; --bs-btn-border-color: #DDD6FE; --bs-btn-hover-bg: #7C3AED; --bs-btn-hover-border-color: #7C3AED; --bs-btn-active-bg: #7C3AED; --bs-btn-active-border-color: #7C3AED; border-radius: .6rem; font-weight: 600; }
+.btn-outline-danger { border-radius: .6rem; }
+
+/* Navbar */
+.navbar-meow { background: #fff; border-bottom: 1px solid #ECE8FB; }
+.brand-meow { display: flex; align-items: center; gap: .6rem; font-weight: 800; font-size: 1.25rem; color: var(--violet-sedang); text-decoration: none; }
+.brand-logo { width: 40px; height: 40px; border-radius: 12px; background: var(--violet); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+.navbar-meow .nav-link { font-family: Georgia, serif; font-weight: 700; color: var(--violet-sedang); }
+.navbar-meow .nav-link.active, .navbar-meow .nav-link:hover { color: var(--violet); }
+
+/* Hero */
+.hero-label { color: var(--violet); font-weight: 700; font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; }
+.hero h1 { font-size: 2.6rem; line-height: 1.15; }
+.hero-foto { width: 100%; border-radius: 1rem; object-fit: cover; aspect-ratio: 4 / 3; background: var(--violet-muda); }
+
+/* Kartu */
+.card-meow { background: #fff; border: 1px solid var(--violet-muda); border-radius: 1.1rem; }
+.kamar-foto { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: .9rem; background: var(--violet-muda); }
+.kamar-kategori { color: var(--violet); font-size: .8rem; font-weight: 600; }
+.kamar-harga { font-weight: 800; font-size: 1.1rem; }
+.kamar-stok { color: var(--violet-sedang); font-size: .85rem; font-weight: 600; }
+
+/* Form dan tabel */
+.form-label { color: var(--violet-sedang); font-weight: 600; font-size: .9rem; }
+.form-control, .form-select { border-color: #C9BEF7; border-radius: .6rem; }
+.form-control:focus, .form-select:focus { border-color: var(--violet); box-shadow: 0 0 0 .2rem rgba(124, 58, 237, .15); }
+.tabel-meow { margin: 0; }
+.tabel-meow th { font-size: .75rem; letter-spacing: .04em; text-transform: uppercase; color: #5E4E85; white-space: nowrap; }
+.foto-profil { width: 96px; height: 96px; object-fit: cover; border-radius: 1rem; background: var(--violet-muda); }
+
+/* Badge status: menunggu (kuning), dititipkan (violet), selesai (hijau), dibatalkan (merah) */
+.badge-status { display: inline-block; padding: .3rem .7rem; border-radius: 2rem; font-size: .8rem; font-weight: 600; }
+.badge-status.menunggu { background: #FEF3C7; color: #92400E; }
+.badge-status.dititipkan { background: #EDE9FE; color: #5B21B6; }
+.badge-status.selesai { background: #DCFCE7; color: #166534; }
+.badge-status.dibatalkan { background: #FEE2E2; color: #991B1B; }
+
+.footer-meow { color: #6B5B95; font-size: .9rem; }
