@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\DB;
 
 class ReservationController extends Controller
 {
-    // Daftar semua reservasi, dengan pencarian pemilik/kucing dan filter status
+    // daftar semua reservas i, pencarian pemilik/kucing dan filter status
     public function index(Request $request)
     {
         $reservations = Reservation::with(['user', 'cat', 'room'])
@@ -27,14 +27,14 @@ class ReservationController extends Controller
         return view('admin.reservasi.index', compact('reservations'));
     }
 
-    // Ubah status: menunggu -> dititipkan / dibatalkan, dititipkan -> selesai
+    // ubah status: menunggu -> dititipkan / dibatalkan, dititipkan -> selesai
     public function ubahStatus(Request $request, Reservation $reservation)
     {
         $request->validate([
             'status' => 'required|in:dititipkan,selesai,dibatalkan',
         ]);
 
-        // Perpindahan yang diizinkan (agar data tidak bertambah dua kali)
+        // perpindahan yang diizinkan (agar data tidak bertambah dua kali)
         $diizinkan = [
             'menunggu'   => ['dititipkan', 'dibatalkan'],
             'dititipkan' => ['selesai'],
@@ -50,7 +50,7 @@ class ReservationController extends Controller
         DB::transaction(function () use ($reservation, $statusBaru) {
             $reservation->update(['status' => $statusBaru]);
 
-            // Selesai atau Dibatalkan: stok kamar bertambah 1
+            // selesai atau dibatalkan: stok kamar bertambah 1
             if (in_array($statusBaru, ['selesai', 'dibatalkan'])) {
                 $reservation->room->increment('stock');
             }

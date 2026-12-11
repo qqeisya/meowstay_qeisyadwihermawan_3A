@@ -11,7 +11,7 @@ use App\Http\Controllers\ReservationController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-// ===== POV USER (terbuka untuk umum) ===== //
+// ===== POV USER ===== //
 Route::get('/', [HomeController::class, 'beranda'])->name('user.beranda');
 
 // ===== PENGARAH SETELAH LOGIN / REGISTER ===== //
@@ -23,15 +23,15 @@ Route::get('/dashboard', function () {
     return redirect()->route('user.beranda');
 })->middleware('auth')->name('dashboard');
 
-// ===== PROFIL (semua yang sudah login) ===== //
+// ===== PROFIL SUDAH LOGIN ===== //
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
 });
 
-// ===== POV USER (wajib login DAN role user) ===== //
+// ===== POV USER ===== //
 Route::middleware(['auth', 'role:user'])->name('user.')->group(function () {
-    // CRUD Kucing Saya (alamat /kucing, parameter {cat})
+    // CRUD Kucing Saya 
     Route::resource('kucing', CatController::class)
         ->parameters(['kucing' => 'cat'])
         ->except(['create', 'show']);
@@ -43,11 +43,11 @@ Route::middleware(['auth', 'role:user'])->name('user.')->group(function () {
     Route::patch('/reservasi/{reservation}/batal', [ReservationController::class, 'batal'])->name('reservasi.batal');
 });
 
-// ===== POV ADMIN (wajib login DAN role admin) ===== //
+// ===== POV ADMIN ===== //
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    // CRUD Kamar dan Layanan (alamat /admin/kamar dan /admin/layanan)
+    // CRUD Kamar dan Layanan
     Route::resource('kamar', RoomController::class)
         ->parameters(['kamar' => 'room'])
         ->except('show');
@@ -55,7 +55,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
         ->parameters(['layanan' => 'service'])
         ->except('show');
 
-    // Data Reservasi (transaksi)
+    // Data Reservasi/transaksi
     Route::get('/reservasi', [AdminReservationController::class, 'index'])->name('reservasi.index');
     Route::patch('/reservasi/{reservation}/status', [AdminReservationController::class, 'ubahStatus'])->name('reservasi.status');
 });

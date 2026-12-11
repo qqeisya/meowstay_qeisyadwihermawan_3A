@@ -9,7 +9,7 @@ class HomeController extends Controller
 {
     public function beranda(Request $request)
     {
-        // Pencarian kamar: cocokkan nama atau kategori dengan kata kunci
+        // pencarian kamar cocokkan nama atau kategori dengan kata kunci
         $rooms = Room::when($request->q, function ($query, $cari) {
                 $query->where('name', 'like', "%{$cari}%")
                       ->orWhere('category', 'like', "%{$cari}%");

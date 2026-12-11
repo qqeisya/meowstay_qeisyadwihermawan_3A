@@ -105,7 +105,6 @@
           <strong class="fs-5" style="color: var(--violet-sedang);" id="ringkas-total">Rp 0</strong>
         </div>
 
-        {{-- Tombol ada di luar form, jadi dihubungkan dengan atribut form="..." --}}
         <button type="submit" form="form-reservasi" class="btn btn-primary w-100">Konfirmasi Reservasi</button>
       </div>
     </div>
@@ -114,7 +113,8 @@
 
 @push('scripts')
   <script>
-    // Menghitung total biaya di browser. Server tetap menghitung ulang saat menyimpan.
+
+    // Menghitung total biaya
     const pilihKamar = document.getElementById('room_id');
     const tglMasuk = document.getElementById('check_in');
     const tglKeluar = document.getElementById('check_out');
@@ -130,7 +130,7 @@
       const hargaKamar = Number(opsi.dataset.price || 0);
       const namaKamar = opsi.dataset.name || 'Kamar';
 
-      // Lama titip (minimal 1 hari jika kedua tanggal sudah diisi)
+      // Lama titip 
       let lama = 0;
       if (tglMasuk.value && tglKeluar.value) {
         const selisih = (new Date(tglKeluar.value) - new Date(tglMasuk.value)) / 86400000;

@@ -6,27 +6,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>@yield('title', 'MeowStay - Penitipan Kucing')</title>
 
-  <!-- Bootstrap 5.3 (https://getbootstrap.com/docs/5.3/getting-started/introduction/) -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-  <!-- Font Plus Jakarta Sans -->
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Gaya tambahan MeowStay (palet violet) -->
+  
   <link rel="stylesheet" href="{{ asset('assetsUser/css/meowstay.css') }}">
   @stack('styles')
 </head>
 
 <body>
 
-  <!-- START NAVBAR -->
+  <!-- navbar -->
   <nav class="navbar navbar-expand-lg navbar-meow sticky-top">
     <div class="container">
       <a class="brand-meow" href="{{ route('user.beranda') }}">
         <span class="brand-logo">M</span> MeowStay
       </a>
 
-      <!-- Tombol menu (hamburger) untuk layar HP -->
+      <!-- hamburger untuk layar HP -->
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuUtama"
         aria-controls="menuUtama" aria-expanded="false" aria-label="Buka menu">
         <span class="navbar-toggler-icon"></span>
@@ -42,7 +39,7 @@
             <a class="nav-link" href="{{ route('user.beranda') }}#kamar">Kamar</a>
           </li>
 
-          {{-- Menu pengunjung: tamu dan user biasa. Admin memakai menu Dashboard. --}}
+          {{-- Menu pengunjung: user. Admin: menu Dashboard. --}}
           @if (! Auth::check() || ! Auth::user()->isAdmin())
             <li class="nav-item">
               <a class="nav-link {{ request()->routeIs('user.kucing.*') ? 'active' : '' }}"
@@ -61,13 +58,13 @@
         </ul>
 
         <div class="d-flex gap-2 pb-2 pb-lg-0">
-          {{-- Tampil hanya untuk tamu (belum login) --}}
+          {{-- Tampil hanya untuk yg belum login --}}
           @guest
             <a href="{{ route('login') }}" class="btn btn-outline-primary">Masuk</a>
             <a href="{{ route('register') }}" class="btn btn-primary">Daftar</a>
           @endguest
 
-          {{-- Tampil hanya untuk yang sudah login --}}
+          {{-- Tampil hanya untuk yg sudah login --}}
           @auth
             @if (Auth::user()->isAdmin())
               <a href="{{ route('admin.dashboard') }}" class="btn btn-primary">Dashboard Admin</a>
@@ -82,15 +79,15 @@
       </div>
     </div>
   </nav>
-  <!-- END NAVBAR -->
+  <!-- end navbar -->
 
-  <!-- START MAIN CONTENT -->
+  <!-- main content -->
   <main class="container py-4 py-lg-5">
     @include('partials.alert')
 
     @yield('content')
   </main>
-  <!-- END MAIN CONTENT -->
+  <!-- end main content -->
 
   <footer class="container footer-meow pb-4 text-center">
     &copy; 2026 MeowStay - Penitipan Kucing.

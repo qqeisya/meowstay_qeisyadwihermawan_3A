@@ -26,7 +26,7 @@ h1, h2, h3, .judul-serif { font-family: Georgia, 'Times New Roman', serif; font-
 .btn-outline-primary { --bs-btn-color: #5B21B6; --bs-btn-border-color: #DDD6FE; --bs-btn-hover-bg: #7C3AED; --bs-btn-hover-border-color: #7C3AED; --bs-btn-active-bg: #7C3AED; --bs-btn-active-border-color: #7C3AED; border-radius: .6rem; font-weight: 600; }
 .btn-outline-danger, .btn-outline-secondary { border-radius: .6rem; }
 
-/* Kerangka (wrapper, sidebar, main) seperti AdminKit */
+/* Kerangka */
 .wrapper { display: flex; align-items: stretch; width: 100%; background: var(--violet-gelap); }
 .sidebar { min-width: var(--sidebar-lebar); max-width: var(--sidebar-lebar); background: var(--violet-gelap); }
 .sidebar-content { display: flex; flex-direction: column; min-height: 100vh; background: var(--violet-gelap); }
@@ -45,7 +45,7 @@ h1, h2, h3, .judul-serif { font-family: Georgia, 'Times New Roman', serif; font-
 .content { flex: 1; padding: 1.75rem 2rem; }
 .footer { padding: 1rem 2rem; font-size: .85rem; color: #6B5B95; }
 
-/* Halaman: judul dan subjudul */
+/* judul dan subjudul */
 .judul-halaman { margin: 0; font-size: 1.9rem; }
 .subjudul-halaman { margin: 0 0 1.25rem; color: #6B5B95; font-family: Georgia, serif; }
 
@@ -70,7 +70,7 @@ h1, h2, h3, .judul-serif { font-family: Georgia, 'Times New Roman', serif; font-
 .badge-status.selesai { background: #DCFCE7; color: #166534; }
 .badge-status.dibatalkan { background: #FEE2E2; color: #991B1B; }
 
-/* Layar HP: sidebar menjadi bilah menu horizontal yang bisa digeser */
+/* Layar HP */
 @media (max-width: 991.98px) {
   .wrapper { flex-direction: column; }
   .sidebar { min-width: 100%; max-width: 100%; }

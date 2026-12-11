@@ -4,7 +4,7 @@
 @section('subtitle', 'Daftar transaksi penitipan semua pengunjung.')
 
 @section('content')
-  {{-- Pencarian dan filter status memakai method GET --}}
+  {{-- Pencarian dan filter status use GET --}}
   <form action="{{ route('admin.reservasi.index') }}" method="GET" class="d-flex flex-wrap gap-2 mb-3">
     <input type="text" name="q" value="{{ request('q') }}" class="form-control" style="max-width: 320px;"
       placeholder="Cari pemilik atau kucing">
@@ -48,7 +48,9 @@
                     <button class="btn btn-outline-primary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown"
                       aria-expanded="false">Ubah status</button>
                     <ul class="dropdown-menu">
-                      {{-- Pilihan hanya perpindahan yang diizinkan --}}
+
+                      {{-- Pilihan --}}
+                      
                       @if ($item->status === 'menunggu')
                         <li>
                           <form action="{{ route('admin.reservasi.status', $item) }}" method="POST">

@@ -7,19 +7,19 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Dijalankan saat: php artisan migrate
+     * dijalaankan saat php artisan migrate
      */
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->enum('role', ['admin', 'user'])   // hanya boleh berisi admin atau user
-                ->default('user')                     // pendaftar baru otomatis menjadi user
-                ->after('email');                     // letak kolom: setelah email
+            $table->enum('role', ['admin', 'user'])   
+                ->default('user')                     
+                ->after('email');                     
         });
     }
 
     /**
-     * Dijalankan saat: php artisan migrate:rollback
+     * dijalankan saat php artisan migrate:rollback
      */
     public function down(): void
     {

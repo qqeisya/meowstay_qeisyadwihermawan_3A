@@ -62,7 +62,6 @@ class RoomController extends Controller
 
     public function destroy(Room $room)
     {
-        // Kamar yang sudah dipakai reservasi tidak boleh dihapus
         if ($room->reservations()->exists()) {
             return redirect()->route('admin.kamar.index')
                 ->with('error', 'Kamar "' . $room->name . '" sudah dipakai reservasi sehingga tidak bisa dihapus.');

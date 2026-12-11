@@ -42,13 +42,12 @@ class Reservation extends Model
         return $this->belongsTo(Room::class);
     }
 
-    // Layanan tambahan yang dipilih (tabel pivot reservation_service)
+    // layanan tambahan yg dipilih (tabel pivot)
     public function services()
     {
         return $this->belongsToMany(Service::class, 'reservation_service')->withPivot('price');
     }
 
-    // Tulisan tanggal, dipanggil sebagai $reservation->tanggal  (contoh: 10 Des - 14 Des 2026)
     public function getTanggalAttribute(): string
     {
         return $this->check_in->translatedFormat('j M') . ' - ' . $this->check_out->translatedFormat('j M Y');

@@ -10,7 +10,6 @@ class CatController extends Controller
 {
     public function index()
     {
-        // Hanya kucing milik pengunjung yang sedang login
         $cats = Auth::user()->cats()->orderBy('name')->get();
         $cat = new Cat();
 
@@ -49,7 +48,7 @@ class CatController extends Controller
     {
         abort_if($cat->user_id !== Auth::id(), 403);
 
-        // Kucing yang sudah dipakai reservasi tidak boleh dihapus
+        // kucing yang sudah dipakai reservasi tidak boleh dihapus
         if ($cat->reservations()->exists()) {
             return redirect()->route('user.kucing.index')
                 ->with('error', 'Kucing "' . $cat->name . '" sudah dipakai reservasi sehingga tidak bisa dihapus.');

@@ -1,4 +1,4 @@
-/* ===== MeowStay - gaya tambahan untuk tampilan pengunjung (di atas Bootstrap 5.3) ===== */
+
 :root {
   --violet: #7C3AED;
   --violet-gelap: #2E1065;
@@ -7,7 +7,7 @@
   --latar: #F5F3FF;
   --teks: #1E1033;
 
-  /* Timpa warna utama Bootstrap dengan palet violet */
+
   --bs-primary: #7C3AED;
   --bs-primary-rgb: 124, 58, 237;
   --bs-link-color: #5B21B6;

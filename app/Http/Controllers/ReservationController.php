@@ -17,7 +17,7 @@ class ReservationController extends Controller
     {
         $cats = Auth::user()->cats()->orderBy('name')->get();
 
-        // Pengunjung harus punya data kucing dahulu
+        // pengunjung harus punya data kucing dahulu
         if ($cats->isEmpty()) {
             return redirect()->route('user.kucing.index')
                 ->with('error', 'Tambahkan data kucing dahulu sebelum membuat reservasi.');
@@ -30,7 +30,7 @@ class ReservationController extends Controller
         return view('user.reservasi.create', compact('cats', 'rooms', 'services', 'roomDipilih'));
     }
 
-    // Simpan reservasi lslu kurangi stok kamar
+    // simpan reservasi lslu kurangi stok kamar
     public function store(Request $request)
     {
         $data = $request->validate([
@@ -56,7 +56,7 @@ class ReservationController extends Controller
             'notes'     => 'Catatan',
         ]);
 
-        // Kucing harus milik pengunjung yang sedang login
+        // kucingnya harus milik pengunjung yang lagi login
         $kucingSaya = Auth::user()->cats()->where('id', $data['cat_id'])->exists();
         abort_if(! $kucingSaya, 403);
 
@@ -72,7 +72,7 @@ class ReservationController extends Controller
                 return;
             }
 
-            // Hitung total di server (minimal 1 hari)
+            // hitung total di server
             $masuk = Carbon::parse($data['check_in']);
             $keluar = Carbon::parse($data['check_out']);
             $lama = max(1, (int) $masuk->diffInDays($keluar));
@@ -95,12 +95,12 @@ class ReservationController extends Controller
 
             $reservasi->update(['code' => 'MS-' . str_pad($reservasi->id, 3, '0', STR_PAD_LEFT)]);
 
-            // Simpan layanan terpilih beserta harganya saat dipesan
+            // simpan layanan terpilih beserta harganya saat dipesan
             foreach ($layanan as $item) {
                 $reservasi->services()->attach($item->id, ['price' => $item->price]);
             }
 
-            // Kurangi stok kamar sebanyak 1
+            // urangi stok kamar 1
             $room->decrement('stock');
         });
 
@@ -123,7 +123,7 @@ class ReservationController extends Controller
         return view('user.reservasi.riwayat', compact('reservations'));
     }
 
-    // Batalkan reservasi (hanya saat status masih Menunggu)
+    // Batalkan reservasi (hanya saat statusny masih Menunggu)
     public function batal(Reservation $reservation)
     {
         abort_if($reservation->user_id !== Auth::id(), 403);
@@ -135,7 +135,7 @@ class ReservationController extends Controller
 
         DB::transaction(function () use ($reservation) {
             $reservation->update(['status' => 'dibatalkan']);
-            $reservation->room->increment('stock');   // stok kamar bertambah 1 kembali
+            $reservation->room->increment('stock');   // stok kamar tambah 1 kembali
         });
 
         return redirect()->route('user.riwayat')

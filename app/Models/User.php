@@ -41,25 +41,24 @@ class User extends Authenticatable
         return $this->role === 'admin';
     }
 
-    // Satu user memiliki banyak kucing
+    // satu user punya banyak kucing
     public function cats()
     {
         return $this->hasMany(Cat::class);
     }
 
-    // Satu user memiliki banyak reservasi
+    // satu user bisa banyak reservasi
     public function reservations()
     {
         return $this->hasMany(Reservation::class);
     }
 
-    // Alamat foto profil: dipanggil sebagai $user->photo_url
     public function getPhotoUrlAttribute(): string
     {
         if (! $this->photo) {
-            return asset('assetsUser/img/avatar-default.png');   // gambar bawaan
+            return asset('assetsUser/img/avatar-default.png');   
         }
 
-        return asset('storage/' . $this->photo);                 // hasil upload
+        return asset('storage/' . $this->photo);              
     }
 }

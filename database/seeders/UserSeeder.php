@@ -9,11 +9,11 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        // Akun admin (admin tidak bisa mendaftar dari website)
+        // Akun admin
         User::create([
             'name'     => 'Admin MeowStay',
             'email'    => 'admin@meowstay.test',
-            'password' => 'password',     // otomatis di-hash oleh cast 'hashed' pada Model User
+            'password' => 'password',     // otomatis di hash oleh cast 'hashed' pada Model User
             'role'     => 'admin',
         ]);
 

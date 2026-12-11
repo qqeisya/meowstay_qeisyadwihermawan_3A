@@ -13,8 +13,8 @@ return new class extends Migration
             $table->string('name', 100);
             $table->string('category', 50);                  // Regular, Deluxe, atau VIP
             $table->text('description');
-            $table->unsignedInteger('price_per_day');        // harga per hari (Rupiah)
-            $table->unsignedInteger('stock')->default(0);    // jumlah kandang tersedia
+            $table->unsignedInteger('price_per_day');        // harga per hari 
+            $table->unsignedInteger('stock')->default(0);    // jmlh kandang tersedia
             $table->string('image')->nullable();             // nama file foto kamar
             $table->timestamps();
         });

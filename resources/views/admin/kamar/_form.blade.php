@@ -66,7 +66,6 @@
 
 @push('scripts')
   <script>
-    // Pratinjau foto sebelum disimpan
     document.getElementById('image').addEventListener('change', function () {
       if (this.files && this.files[0]) {
         document.getElementById('pratinjau-foto').src = URL.createObjectURL(this.files[0]);

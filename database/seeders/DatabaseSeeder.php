@@ -8,7 +8,7 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // Urutan penting: user harus ada sebelum kucing
+        //user harus ada sebelum kucing
         $this->call([
             UserSeeder::class,
             RoomSeeder::class,

@@ -6,14 +6,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Admin MeowStay</title>
 
-  <!-- Bootstrap 5.3 dan Bootstrap Icons -->
+  <!-- Bootstrap 5.3 & Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
   <!-- Font Plus Jakarta Sans -->
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Tampilan admin (struktur kelas AdminKit + palet violet MeowStay) -->
+  <!-- Tampilan admin -->
   <link rel="stylesheet" href="{{ asset('assetsAdmin/css/admin.css') }}">
   @stack('styles')
 </head>
@@ -25,7 +25,7 @@
 
     <div class="main">
 
-      <!-- START NAVBAR ATAS -->
+      <!-- navbar atas -->
       <nav class="navbar navbar-expand navbar-bg">
         <div class="container-fluid">
           <span class="navbar-text d-none d-md-inline">Panel Admin MeowStay</span>
@@ -55,9 +55,9 @@
           </ul>
         </div>
       </nav>
-      <!-- END NAVBAR ATAS -->
+      <!-- end navbar atas -->
 
-      <!-- START ISI HALAMAN -->
+      <!-- isi halaman -->
       <main class="content">
         <div class="container-fluid p-0">
           <h1 class="judul-halaman">@yield('title')</h1>
@@ -68,7 +68,7 @@
           @yield('content')
         </div>
       </main>
-      <!-- END ISI HALAMAN -->
+      <!-- end isi halaman -->
 
       <footer class="footer">
         &copy; 2026 MeowStay.

@@ -15,14 +15,12 @@ class Room extends Model
         'image',
     ];
 
-    // Satu kamar dipesan dalam banyak reservasi
-    public function reservations()
+       public function reservations()
     {
         return $this->hasMany(Reservation::class);
     }
 
-    // Alamat foto kamar: dipanggil sebagai $room->image_url
-    public function getImageUrlAttribute(): string
+       public function getImageUrlAttribute(): string
     {
         if (! $this->image) {
             return asset('assetsUser/img/kamar-default.png');   // gambar bawaan

@@ -1,4 +1,4 @@
-<!-- START SIDEBAR -->
+
 <nav id="sidebar" class="sidebar">
   <div class="sidebar-content">
     <a class="sidebar-brand" href="{{ route('admin.dashboard') }}">MeowStay</a>
@@ -38,4 +38,4 @@
     </ul>
   </div>
 </nav>
-<!-- END SIDEBAR -->
+

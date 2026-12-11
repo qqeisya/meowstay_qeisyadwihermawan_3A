@@ -3,13 +3,12 @@
 @section('title', 'MeowStay - Penitipan Kucing')
 
 @section('content')
-  <!-- START HERO -->
+  <!-- HERO -->
   <section class="hero row align-items-center g-4 mb-5">
     <div class="col-lg-6">
       <h1 class="mb-3">Titip si meong, tenang di perjalanan</h1>
       <p class="mb-4 text-secondary">Pilih kamar, daftarkan kucing Anda, dan reservasi dalam beberapa langkah.</p>
 
-      {{-- Pencarian memakai method GET sehingga tidak butuh @csrf --}}
       <form action="{{ route('user.beranda') }}#kamar" method="GET" class="d-flex gap-2">
         <input type="text" name="q" value="{{ request('q') }}" class="form-control"
           placeholder="Cari kamar, misal Deluxe">
@@ -21,9 +20,8 @@
       <img src="{{ asset('assetsUser/img/hero-kucing.png') }}" alt="Foto kucing" class="hero-foto">
     </div>
   </section>
-  <!-- END HERO -->
 
-  <!-- START PILIHAN KAMAR -->
+  <!-- PILIHAN KAMAR -->
   <section id="kamar">
     <h2 class="h4 mb-3">Pilihan kamar</h2>
 
@@ -64,5 +62,5 @@
       @endforelse
     </div>
   </section>
-  <!-- END PILIHAN KAMAR -->
+ 
 @endsection

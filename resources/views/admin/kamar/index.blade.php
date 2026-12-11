@@ -5,7 +5,8 @@
 
 @section('content')
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-    {{-- Pencarian memakai method GET sehingga tidak butuh @csrf --}}
+   
+  {{-- pencarian memakai method GET jadi tidak butuh @csrf --}}
     <form action="{{ route('admin.kamar.index') }}" method="GET" class="d-flex gap-2">
       <input type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="Cari nama kamar">
       <button type="submit" class="btn btn-primary">Cari</button>

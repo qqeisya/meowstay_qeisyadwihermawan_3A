@@ -47,7 +47,6 @@ class ServiceController extends Controller
 
     public function destroy(Service $service)
     {
-        // Layanan yang sudah dipakai reservasi tidak boleh dihapus
         if ($service->reservations()->exists()) {
             return redirect()->route('admin.layanan.index')
                 ->with('error', 'Layanan "' . $service->name . '" sudah dipakai reservasi sehingga tidak bisa dihapus.');

@@ -9,9 +9,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->string('phone', 20)->nullable()->after('role');   // nomor telepon
-            $table->text('address')->nullable()->after('phone');      // alamat
-            $table->string('photo')->nullable()->after('address');    // foto profil
+            $table->string('phone', 20)->nullable()->after('role');   
+            $table->text('address')->nullable()->after('phone');      
+            $table->string('photo')->nullable()->after('address');    
         });
     }
 

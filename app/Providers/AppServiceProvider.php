@@ -14,7 +14,7 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        // Tombol halaman memakai gaya Bootstrap 5
+        // tombol halaman memakai gaya Bootstrap 5
         Paginator::useBootstrapFive();
     }
 }
