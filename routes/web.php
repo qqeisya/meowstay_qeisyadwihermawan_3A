@@ -3,7 +3,6 @@
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ReservationController as AdminReservationController;
 use App\Http\Controllers\Admin\RoomController;
-use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\CatController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
@@ -47,12 +46,9 @@ Route::middleware(['auth', 'role:user'])->name('user.')->group(function () {
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    // CRUD Kamar dan Layanan
+    // CRUD Kamar
     Route::resource('kamar', RoomController::class)
         ->parameters(['kamar' => 'room'])
-        ->except('show');
-    Route::resource('layanan', ServiceController::class)
-        ->parameters(['layanan' => 'service'])
         ->except('show');
 
     // Data Reservasi/transaksi

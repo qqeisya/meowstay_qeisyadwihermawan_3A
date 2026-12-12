@@ -42,12 +42,6 @@ class Reservation extends Model
         return $this->belongsTo(Room::class);
     }
 
-    // layanan tambahan yg dipilih (tabel pivot)
-    public function services()
-    {
-        return $this->belongsToMany(Service::class, 'reservation_service')->withPivot('price');
-    }
-
     public function getTanggalAttribute(): string
     {
         return $this->check_in->translatedFormat('j M') . ' - ' . $this->check_out->translatedFormat('j M Y');

@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Reservation;
 use App\Models\Room;
-use App\Models\Service;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -24,10 +23,9 @@ class ReservationController extends Controller
         }
 
         $rooms = Room::orderBy('price_per_day')->get();
-        $services = Service::orderBy('name')->get();
         $roomDipilih = $request->room;
 
-        return view('user.reservasi.create', compact('cats', 'rooms', 'services', 'roomDipilih'));
+        return view('user.reservasi.create', compact('cats', 'rooms', 'roomDipilih'));
     }
 
     // simpan reservasi lslu kurangi stok kamar
@@ -38,8 +36,6 @@ class ReservationController extends Controller
             'room_id'    => 'required|exists:rooms,id',
             'check_in'   => 'required|date|after_or_equal:today',
             'check_out'  => 'required|date|after:check_in',
-            'services'   => 'nullable|array',
-            'services.*' => 'exists:services,id',
             'notes'      => 'nullable|string|max:500',
         ], [
             'required'       => ':attribute wajib diisi.',
@@ -77,8 +73,7 @@ class ReservationController extends Controller
             $keluar = Carbon::parse($data['check_out']);
             $lama = max(1, (int) $masuk->diffInDays($keluar));
 
-            $layanan = Service::whereIn('id', $data['services'] ?? [])->get();
-            $total = ($lama * $room->price_per_day) + $layanan->sum('price');
+            $total = $lama * $room->price_per_day;
 
             $reservasi = Reservation::create([
                 'code'        => 'TMP' . uniqid(),     // diganti setelah id diketahui
@@ -94,11 +89,6 @@ class ReservationController extends Controller
             ]);
 
             $reservasi->update(['code' => 'MS-' . str_pad($reservasi->id, 3, '0', STR_PAD_LEFT)]);
-
-            // simpan layanan terpilih beserta harganya saat dipesan
-            foreach ($layanan as $item) {
-                $reservasi->services()->attach($item->id, ['price' => $item->price]);
-            }
 
             // urangi stok kamar 1
             $room->decrement('stock');

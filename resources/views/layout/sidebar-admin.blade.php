@@ -18,12 +18,6 @@
         </a>
       </li>
 
-      <li class="sidebar-item {{ request()->routeIs('admin.layanan.*') ? 'active' : '' }}">
-        <a class="sidebar-link" href="{{ route('admin.layanan.index') }}">
-          <i class="bi bi-stars"></i><span>Layanan</span>
-        </a>
-      </li>
-
       <li class="sidebar-item {{ request()->routeIs('admin.reservasi.*') ? 'active' : '' }}">
         <a class="sidebar-link" href="{{ route('admin.reservasi.index') }}">
           <i class="bi bi-journal-text"></i><span>Reservasi</span>

@@ -10,10 +10,9 @@ class DatabaseSeeder extends Seeder
     {
         //user harus ada sebelum kucing
         $this->call([
-            UserSeeder::class,
-            RoomSeeder::class,
-            ServiceSeeder::class,
-            CatSeeder::class,
+        UserSeeder::class,
+        RoomSeeder::class,
+        CatSeeder::class,
         ]);
     }
 }

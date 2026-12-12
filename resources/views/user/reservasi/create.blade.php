@@ -63,20 +63,6 @@
             </div>
 
             <div class="col-12">
-              <label class="form-label d-block">Layanan tambahan</label>
-              @foreach ($services as $service)
-                <div class="form-check form-check-inline">
-                  <input class="form-check-input layanan" type="checkbox" name="services[]" id="layanan-{{ $service->id }}"
-                    value="{{ $service->id }}" data-name="{{ $service->name }}" data-price="{{ $service->price }}"
-                    @checked(in_array($service->id, old('services', [])))>
-                  <label class="form-check-label" for="layanan-{{ $service->id }}">
-                    {{ $service->name }} (Rp {{ number_format($service->price, 0, ',', '.') }})
-                  </label>
-                </div>
-              @endforeach
-            </div>
-
-            <div class="col-12">
               <label for="notes" class="form-label">Catatan khusus</label>
               <textarea id="notes" name="notes" rows="3"
                 class="form-control @error('notes') is-invalid @enderror">{{ old('notes') }}</textarea>
@@ -97,7 +83,6 @@
         <div class="d-flex justify-content-between mb-1">
           <span id="ringkas-kamar-nama">Kamar</span><strong id="ringkas-kamar">Rp 0</strong>
         </div>
-        <div id="ringkas-layanan"></div>
 
         <hr>
         <div class="d-flex justify-content-between mb-3">
@@ -118,7 +103,6 @@
     const pilihKamar = document.getElementById('room_id');
     const tglMasuk = document.getElementById('check_in');
     const tglKeluar = document.getElementById('check_out');
-    const daftarLayanan = document.querySelectorAll('.layanan');
 
     function rupiah(angka) {
       return 'Rp ' + angka.toLocaleString('id-ID');
@@ -137,34 +121,18 @@
         lama = Math.max(1, Math.round(selisih));
       }
 
-      // Layanan yang dicentang
-      let totalLayanan = 0;
-      let htmlLayanan = '';
-      daftarLayanan.forEach(function (cek) {
-        if (cek.checked) {
-          const harga = Number(cek.dataset.price);
-          totalLayanan += harga;
-          htmlLayanan += '<div class="d-flex justify-content-between mb-1"><span>' + cek.dataset.name +
-            '</span><strong>' + rupiah(harga) + '</strong></div>';
-        }
-      });
-
       const biayaKamar = lama * hargaKamar;
 
       document.getElementById('ringkas-lama').textContent = lama + ' hari';
       document.getElementById('ringkas-kamar-nama').textContent = namaKamar;
       document.getElementById('ringkas-kamar').textContent = rupiah(biayaKamar);
-      document.getElementById('ringkas-layanan').innerHTML = htmlLayanan;
-      document.getElementById('ringkas-total').textContent = rupiah(biayaKamar + totalLayanan);
+      document.getElementById('ringkas-total').textContent = rupiah(biayaKamar);
     }
 
     // Hitung ulang setiap ada perubahan
     pilihKamar.addEventListener('change', hitungTotal);
     tglMasuk.addEventListener('change', hitungTotal);
     tglKeluar.addEventListener('change', hitungTotal);
-    daftarLayanan.forEach(function (cek) {
-      cek.addEventListener('change', hitungTotal);
-    });
 
     hitungTotal();   // hitung saat halaman dibuka
   </script>
