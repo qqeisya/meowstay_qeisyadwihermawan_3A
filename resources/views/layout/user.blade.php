@@ -1,3 +1,8 @@
+@php
+    /** @var \App\Models\User|null $currentUser */
+    $currentUser = Auth::user();
+@endphp
+
 <!DOCTYPE html>
 <html lang="id">
 
@@ -40,7 +45,7 @@
           </li>
 
           {{-- Menu pengunjung: user. Admin: menu Dashboard. --}}
-          @if (! Auth::check() || ! Auth::user()->isAdmin())
+          @if (! $currentUser || ! $currentUser->isAdmin())
             <li class="nav-item">
               <a class="nav-link {{ request()->routeIs('user.kucing.*') ? 'active' : '' }}"
                 href="{{ route('user.kucing.index') }}">Kucing Saya</a>
@@ -66,7 +71,7 @@
 
           {{-- Tampil hanya untuk yg sudah login --}}
           @auth
-            @if (Auth::user()->isAdmin())
+            @if ($currentUser?->isAdmin())
               <a href="{{ route('admin.dashboard') }}" class="btn btn-primary">Dashboard Admin</a>
             @endif
 

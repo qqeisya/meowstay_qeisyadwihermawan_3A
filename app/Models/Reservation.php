@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 
 class Reservation extends Model
 {
@@ -42,8 +43,10 @@ class Reservation extends Model
         return $this->belongsTo(Room::class);
     }
 
-    public function getTanggalAttribute(): string
-    {
-        return $this->check_in->translatedFormat('j M') . ' - ' . $this->check_out->translatedFormat('j M Y');
-    }
+   public function getTanggalAttribute(): string
+{
+    return Carbon::parse($this->check_in)->translatedFormat('j M')
+        . ' - ' .
+        Carbon::parse($this->check_out)->translatedFormat('j M Y');
+}
 }
